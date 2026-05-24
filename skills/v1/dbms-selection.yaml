@@ -1,0 +1,15 @@
+domain: "DBMS Selection"
+practices:
+  - id: "dbms-001"
+    name: "Approved Catalog Only"
+    domain: "DBMS Selection"
+    severity: "CRITICAL"
+    criteria: "Persistent data storage must use a DBMS from the approved enterprise catalog: PostgreSQL, MySQL, or MongoDB. Use of any other DBMS for production data is a CRITICAL violation."
+    applies_to: ["GITLAB_PR", "SDD_SPEC"]
+
+  - id: "dbms-002"
+    name: "PII Encryption at Rest"
+    domain: "DBMS Selection"
+    severity: "CRITICAL"
+    criteria: "Any data store containing personally identifiable information (PII) must be configured with encryption at rest. Stores holding PII without documented encryption-at-rest configuration are a CRITICAL violation."
+    applies_to: ["GITLAB_PR", "SDD_SPEC"]

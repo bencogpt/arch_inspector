@@ -1,0 +1,5 @@
+version: "1.0.0"
+description: "Agent Architect enterprise skills library — v1"
+domains:
+  - api-design.yaml
+  - dbms-selection.yaml

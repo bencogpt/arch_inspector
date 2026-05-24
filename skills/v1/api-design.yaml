@@ -1,0 +1,15 @@
+domain: "API Design"
+practices:
+  - id: "api-001"
+    name: "API Versioning"
+    domain: "API Design"
+    severity: "MAJOR"
+    criteria: "Public-facing API endpoints must include a version segment in the URL path (e.g., /v1/, /v2/). Endpoints exposed without an explicit version segment violate this practice."
+    applies_to: ["GITLAB_PR", "SDD_SPEC"]
+
+  - id: "api-002"
+    name: "Synchronous Service Coupling"
+    domain: "API Design"
+    severity: "MAJOR"
+    criteria: "Service-to-service communication for write operations must be asynchronous (message bus or event-driven). Direct synchronous HTTP calls between services for writes violate the enterprise event-driven architecture standard."
+    applies_to: ["GITLAB_PR", "SDD_SPEC"]
