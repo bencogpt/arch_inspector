@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Runtime artifacts (FilesystemPublisher demo output)
+out/
+
+# Local scratch / personal notes — keep out of public repo
+note.txt
+*.scratch.md
