@@ -12,7 +12,7 @@
 
 ### Context & Problem Being Solved
 
-When Agent Architect detects an architectural violation and publishes an ADR with status `ACCEPTED_WITH_VIOLATIONS` or sets status `BLOCKED`, the decision record captures a moment in time — the state of the artifact at the point of first evaluation. Developers and architects then remediate the violation by revising the originating spec or pull request. Without a detection mechanism for that remediation, the ADR remains permanently in a violated state, the violation register remains permanently open, and the developer receives no confirmation that their corrective work was recognized.
+When Agent Architect detects an architectural violation and publishes an ADR with status `VIOLATION_PENDING` or sets status `BLOCKED`, the decision record captures a moment in time — the state of the artifact at the point of first evaluation. Developers and architects then remediate the violation by revising the originating spec or pull request. Without a detection mechanism for that remediation, the ADR remains permanently in a violated state, the violation register remains permanently open, and the developer receives no confirmation that their corrective work was recognized.
 
 This creates three compounding failures:
 
@@ -82,7 +82,7 @@ This feature fulfills the complete decision lifecycle: *detect → record → re
 
 **FR-RD-019** — The supersession ADR shall conform to the enterprise ADR template and shall contain at minimum: the unique ADR identifier (new, sequential), a `supersedes` reference to the original ADR identifier, the updated compliance status, the list of resolved violations with their resolution timestamps, the list of remaining open violations (if any), and the artifact version that passed evaluation.
 
-**FR-RD-020** — The supersession ADR shall carry one of two statuses: `ACCEPTED` if all violations on the pull request are resolved, or `ACCEPTED_WITH_VIOLATIONS` if at least one violation remains open after the re-evaluation.
+**FR-RD-020** — The supersession ADR shall carry one of two statuses: `ACCEPTED` if all violations on the pull request are resolved, or `VIOLATION_PENDING` if at least one violation remains open after the re-evaluation.
 
 **FR-RD-021** — The original ADR in Confluence shall be updated to include a `superseded_by` reference linking to the new supersession ADR identifier and page. This is the only permitted update to a published ADR, consistent with the create-only policy — all substantive content changes live in the supersession ADR, not in the original.
 
@@ -148,7 +148,7 @@ As **Alex (Enterprise Architect)**, I want re-evaluations to use the current ver
 
 **Story Reference:** US-RD-001, US-RD-002, US-RD-003
 
-> **Given** a pull request exists with status `ACCEPTED_WITH_VIOLATIONS` and two open violations in the violation register — one for an API design practice and one for an architecture style practice
+> **Given** a pull request exists with status `VIOLATION_PENDING` and two open violations in the violation register — one for an API design practice and one for an architecture style practice
 > **When** the developer pushes new commits to the PR branch that correct both violations
 > **Then** the agent detects the push event, performs a full re-evaluation, marks both violations as `RESOLVED` in the violation register with resolution timestamps, generates a supersession ADR with status `ACCEPTED`, publishes the supersession ADR to Confluence, updates the original ADR with a `superseded_by` reference, and notifies the developer and designated stakeholders.
 
@@ -169,11 +169,11 @@ As **Alex (Enterprise Architect)**, I want re-evaluations to use the current ver
 
 > **Given** a pull request exists with two open violations — one for API versioning (Major) and one for event-driven coupling (Major)
 > **When** the developer pushes commits that resolve the API versioning violation but do not address the event-driven coupling violation
-> **Then** the agent performs a full re-evaluation, marks the API versioning violation as `RESOLVED`, leaves the event-driven coupling violation as `OPEN`, generates a supersession ADR with status `ACCEPTED_WITH_VIOLATIONS`, publishes it to Confluence, and notifies the developer of partial resolution with a clear statement of the remaining open violation.
+> **Then** the agent performs a full re-evaluation, marks the API versioning violation as `RESOLVED`, leaves the event-driven coupling violation as `OPEN`, generates a supersession ADR with status `VIOLATION_PENDING`, publishes it to Confluence, and notifies the developer of partial resolution with a clear statement of the remaining open violation.
 
 **Verification:**
 - Violation register reflects one `RESOLVED` entry and one remaining `OPEN` entry
-- Supersession ADR status is `ACCEPTED_WITH_VIOLATIONS`
+- Supersession ADR status is `VIOLATION_PENDING`
 - Supersession ADR Violation Notice section shows API versioning as `RESOLVED` with timestamp and the event-driven coupling violation as `OPEN`
 - Developer notification specifies which violation was resolved and which remains open
 - Stakeholder full-resolution notification is NOT sent (one violation remains open)
@@ -191,7 +191,7 @@ As **Alex (Enterprise Architect)**, I want re-evaluations to use the current ver
 **Verification:**
 - Violation register shows the original violation as `RESOLVED`
 - Violation register shows the new DBMS selection violation as `OPEN` (or `OPEN_BLOCKED` if Critical)
-- Supersession ADR status reflects the presence of the new violation: `ACCEPTED_WITH_VIOLATIONS` or `BLOCKED`
+- Supersession ADR status reflects the presence of the new violation: `VIOLATION_PENDING` or `BLOCKED`
 - If the new violation is Critical, standard blocking and architect notification rules apply
 - Developer notification clearly distinguishes the resolved practice from the newly-flagged practice
 
@@ -207,7 +207,7 @@ As **Alex (Enterprise Architect)**, I want re-evaluations to use the current ver
 
 **Verification:**
 - The supersession ADR is published to Confluence without a manual override action
-- ADR status is `ACCEPTED` (not `ACCEPTED_WITH_VIOLATIONS`)
+- ADR status is `ACCEPTED` (not `VIOLATION_PENDING`)
 - Alex and Sam receive a notification that the previously-blocked decision is now resolved and published
 - Violation register entry transitions from `OPEN_BLOCKED` to `RESOLVED`
 - The original blocked ADR (which was never published) is recorded in the agent activity log as `SUPERSEDED_BEFORE_PUBLICATION` and is not published to Confluence

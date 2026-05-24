@@ -84,7 +84,7 @@ This feature is the publication and persistence layer that makes all upstream ag
 
 ### Status and Metadata Updates
 
-**FR-022** — When an ADR's status changes (e.g., from `BLOCKED` to `ACCEPTED_WITH_VIOLATIONS` following an architect override), the system shall update the Confluence page label(s) to reflect the new status. This label update is explicitly permitted as it operates on page metadata, not the page body content.
+**FR-022** — When an ADR's status changes (e.g., from `BLOCKED` to `ACCEPTED_OVERRIDE` following an architect override), the system shall update the Confluence page label(s) to reflect the new status. This label update is explicitly permitted as it operates on page metadata, not the page body content.
 
 **FR-023** — The `superseded-by` notice added to the metadata region of an original ADR page (per FR-009) shall contain: the superseding ADR identifier, the date of supersession, and the reason for supersession. This is the only permitted write to a previously published ADR page.
 
@@ -225,9 +225,9 @@ As **Morgan (DevOps Engineer)**, I want queued ADR publications to retry automat
 **Story Reference:** FR-022, US-CONF-002
 
 > **Given** `ADR-0099` is published in Confluence with label `adr-blocked`
-> **And** an architect provides an override, changing the ADR status to `ACCEPTED_WITH_VIOLATIONS`
+> **And** an architect provides an override, changing the ADR status to `ACCEPTED_OVERRIDE`
 > **When** the system processes the status change
-> **Then** the Confluence page label is updated from `adr-blocked` to `adr-violation-pending`, and the body content of the page is not modified.
+> **Then** the Confluence page label is updated from `adr-blocked` to `adr-accepted-override`, and the body content of the page is not modified.
 
 **Verification:**
 - Confluence page label reflects the new status

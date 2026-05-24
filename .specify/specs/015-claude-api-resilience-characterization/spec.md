@@ -165,7 +165,7 @@ As **Morgan (DevOps Engineer)**, I want the characterization methodology documen
 **Verification — Non-Determinism Detected:**
 - Consistency rate is documented with the actual percentage
 - Report includes a formal violation notice identifying NFR-003 as violated, with severity classified per the violation taxonomy
-- ADR published with status "Accepted with Violations" and a mandatory Violation Notice section per FR-015 of the PRD
+- ADR published with status "VIOLATION_PENDING" and a mandatory Violation Notice section per FR-015 of the PRD
 - The Violation Notice names the violated practice, domain, severity, and nature of the deviation
 - A recommended remediation path is included in the findings
 
@@ -181,7 +181,7 @@ As **Morgan (DevOps Engineer)**, I want the characterization methodology documen
 
 **Verification:**
 - The SLA gap is stated in absolute terms (e.g., "measured p95 is X seconds; SLA requires headroom of Y seconds; gap is Z seconds")
-- The ADR status is "Accepted with Violations" or "Blocked" depending on violation severity classification
+- The ADR status is "VIOLATION_PENDING" or "Blocked" depending on violation severity classification
 - Designated stakeholders (Alex and Sam per their personas) are notified of the SLA risk finding
 - No queue worker configuration is formally finalized until the SLA risk finding is resolved or overridden with recorded justification
 

@@ -97,7 +97,7 @@ Three conditions make the Violation Register an immediate necessity rather than 
 
 **FR-VR-017** — Every Violation Register entry shall contain a navigable link to its associated ADR in Confluence, and every ADR containing a violation shall contain a navigable link back to the corresponding Violation Register entry.
 
-**FR-VR-018** — When an ADR status changes (e.g., from `ACCEPTED_WITH_VIOLATIONS` to `ACCEPTED`), the system shall automatically synchronize the status of all associated Violation Register entries.
+**FR-VR-018** — When an ADR status changes (e.g., from `VIOLATION_PENDING` to `ACCEPTED`), the system shall automatically synchronize the status of all associated Violation Register entries.
 
 **FR-VR-019** — When an ADR is superseded by a new ADR, the associated Violation Register entries shall be updated to reference the superseding ADR and retain a reference to the original.
 
@@ -206,7 +206,7 @@ As **Alex (Enterprise Architect)**, I want violations from superseded ADRs to re
 
 > **Given** Alex reviews the blocked violation and submits an override with justification "Accepted risk — migration to compliant DBMS scheduled for Q3; risk formally accepted by CISO"
 > **When** the override is submitted
-> **Then** the Violation Register entry transitions from `OPEN_BLOCKED` to `OVERRIDDEN`, the override record (Alex's identity, timestamp, full justification text) is appended to the entry, the ADR is published to Confluence with status `ACCEPTED_WITH_VIOLATIONS`, and the ADR contains the override metadata.
+> **Then** the Violation Register entry transitions from `OPEN_BLOCKED` to `OVERRIDDEN`, the override record (Alex's identity, timestamp, full justification text) is appended to the entry, the ADR is published to Confluence with status `ACCEPTED_OVERRIDE`, and the ADR contains the override metadata.
 
 **Verification:**
 - Register entry status is `OVERRIDDEN`

@@ -50,7 +50,7 @@ The engine defines the contract between the agent's detection layer and its docu
 
 **FR-CEE-008** — For every violation finding, the engine shall produce a deviation description that states the specific characteristic of the decision artifact that conflicts with the practice criteria. The description shall be factual, specific, and free of speculation.
 
-**FR-CEE-009** — For every violation finding, the engine shall include a verbatim citation: a direct, unmodified excerpt from the decision artifact that provides the evidence for the violation. If no verbatim excerpt can be produced from the artifact, the engine shall record the finding as "Unable to Cite — Insufficient Source Material" and classify it as **Advisory** pending human review, regardless of the library-defined severity.
+**FR-CEE-009** — For every violation finding, the engine shall include a verbatim citation: a direct, unmodified excerpt from the decision artifact that provides the evidence for the violation. If no verbatim excerpt can be produced from the artifact, the engine shall record the finding as "Unable to Cite — Insufficient Source Material" and classify it as **Minor** pending human review, regardless of the library-defined severity.
 
 **FR-CEE-010** — For every compliant finding, the engine shall include a verbatim citation from the decision artifact that supports the compliance determination. Compliance shall not be assumed from the absence of a violation.
 
@@ -185,17 +185,17 @@ As **Alex (Enterprise Architect)**, I want the engine to surface when a violatio
 
 ---
 
-### Scenario 5: Violation Without Citable Evidence Is Flagged as Advisory Pending Human Review
+### Scenario 5: Violation Without Citable Evidence Is Flagged as Minor Pending Human Review
 
 **Story Reference:** US-CEE-009
 
 > **Given** a decision artifact where the engine's practice evaluation produces a potential violation finding but no verbatim excerpt from the artifact can be identified to support the finding
 > **When** the engine records the finding
-> **Then** the finding is recorded with outcome "Advisory — Insufficient Citation," the library-defined severity is overridden to Advisory pending human review, a notation explains that no supporting excerpt was locatable in the artifact, and the assessment does not classify the finding as a confirmed Violation.
+> **Then** the finding is recorded with outcome "Minor — Insufficient Citation," the library-defined severity is overridden to Minor pending human review, a notation explains that no supporting excerpt was locatable in the artifact, and the assessment does not classify the finding as a confirmed Violation.
 
 **Verification:**
-- Finding is present in the assessment with outcome "Advisory — Insufficient Citation"
-- Severity field on this finding reflects "Advisory," not the library-defined severity
+- Finding is present in the assessment with outcome "Minor — Insufficient Citation"
+- Severity field on this finding reflects "Minor," not the library-defined severity
 - Notation field explains the citation absence
 - Finding is not counted toward the top-level summary's highest-confirmed severity
 - Assessment is flagged for human architect review before ADR is finalized

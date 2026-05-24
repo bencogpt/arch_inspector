@@ -62,7 +62,7 @@ Three factors make this the correct first research action before any GitLab inte
 
 **FR-011** — If the research reveals a violation of a previously undocumented enterprise governance constraint (e.g., a standing policy against service accounts holding write-class scopes), ADR-TECH-001 shall include a Violation Notice section per FR-015 of the PRD.
 
-**FR-012** — ADR-TECH-001 shall be published with one of the following statuses: `Accepted` (scope approved, no conditions), `Accepted with Conditions` (scope approved with binding constraints), `Accepted with Violations` (scope approved but a governance constraint was implicitly violated prior to this review), or `Rejected — Alternative Path` (scope denied; alternative mechanism documented and approved).
+**FR-012** — ADR-TECH-001 shall be published with one of the following statuses: `Accepted` (scope approved, no conditions), `Accepted with Conditions` (scope approved with binding constraints), `VIOLATION_PENDING` (scope approved but a governance constraint was implicitly violated prior to this review), or `Rejected — Alternative Path` (scope denied; alternative mechanism documented and approved).
 
 **FR-013** — ADR-TECH-001 shall reference the `skills-library-version` active at the time of evaluation, per Constitution Principle 2.
 
@@ -165,7 +165,7 @@ As **Sam (Engineering Manager)**, I want to be notified when ADR-TECH-001 is pub
 
 **Verification:**
 - ADR Violation Notice section is present and populated with all four required fields: practice name, domain, severity, deviation description
-- ADR status is `Accepted with Violations` or `Blocked` depending on severity
+- ADR status is `VIOLATION_PENDING` or `Blocked` depending on severity
 - If `Blocked`, Alex and Sam are notified and publication is held pending resolution per FR-024 of the PRD
 
 ---

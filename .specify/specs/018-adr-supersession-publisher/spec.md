@@ -53,7 +53,7 @@ Three conditions make this feature urgent relative to the current agent roadmap:
 
 **FR-007** — The superseding ADR shall contain a `Supersession Rationale` section that explains why the predecessor decision is being replaced, derived from the triggering artifact's content without requiring additional manual input.
 
-**FR-008** — The superseding ADR shall carry the standard ADR status workflow: `Accepted`, `Accepted with Violations`, or `Blocked`, evaluated independently of the predecessor's status.
+**FR-008** — The superseding ADR shall carry the standard ADR status workflow: `Accepted`, `VIOLATION_PENDING`, or `Blocked`, evaluated independently of the predecessor's status.
 
 **FR-009** — The superseding ADR shall include the `skills-library-version` at the time of its evaluation, independent of the version recorded in the predecessor ADR.
 
@@ -193,7 +193,7 @@ As **Taylor (Technical Auditor)**, I want the full supersession chain (from earl
 
 **Story Reference:** US-SUP-006
 
-> **Given** ADR-055 has status "Accepted with Violations" and its violation register entry is "Open"
+> **Given** ADR-055 has status "VIOLATION_PENDING" and its violation register entry is "Open"
 > **When** a new spec triggers a supersession of ADR-055
 > **Then** the supersession workflow proceeds and completes normally; the notification to stakeholders includes an explicit warning that ADR-055 carried open violations at the time of supersession; the superseding ADR's `Supersession Rationale` section includes a note that open violations existed on the predecessor.
 

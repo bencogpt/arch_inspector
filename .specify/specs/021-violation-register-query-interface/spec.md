@@ -52,7 +52,7 @@ This feature does not expand the agent's detection or ADR generation capabilitie
 
 **FR-VRQ-005** — The query interface shall support filtering violations by **practice domain**, with options corresponding exactly to the five domains maintained in the skills library: API Design, Architecture Style, Data Modeling, DBMS Selection, and Search Engine Selection. A user shall be able to select one, multiple, or all domains in a single query.
 
-**FR-VRQ-006** — The query interface shall support filtering violations by **severity level**: Critical, Major, or Advisory. A user shall be able to select one, multiple, or all severity levels in a single query.
+**FR-VRQ-006** — The query interface shall support filtering violations by **severity level**: Critical, Major, or Minor. A user shall be able to select one, multiple, or all severity levels in a single query.
 
 **FR-VRQ-007** — The query interface shall support filtering violations by **project**, where the project list is drawn from the set of projects connected to the Agent Architect instance. A user shall be able to select one, multiple, or all projects they are authorized to view.
 
@@ -70,7 +70,7 @@ This feature does not expand the agent's detection or ADR generation capabilitie
 
 **FR-VRQ-013** — Query results shall indicate the total count of records matching the applied filters, visible without requiring the user to paginate through all results.
 
-**FR-VRQ-014** — Query results shall be sortable by any of the following fields: Detection Timestamp, Severity (ordered Critical → Major → Advisory), Status, Project Name, and Domain. Default sort is Detection Timestamp descending.
+**FR-VRQ-014** — Query results shall be sortable by any of the following fields: Detection Timestamp, Severity (ordered Critical → Major → Minor), Status, Project Name, and Domain. Default sort is Detection Timestamp descending.
 
 **FR-VRQ-015** — When a query returns zero results, the interface shall display a clear message indicating that no violations match the applied filters, distinguishing this state from a system error.
 
@@ -223,7 +223,7 @@ As **Taylor (Technical Auditor)**, I want each exported record to include the ag
 **Verification:**
 - No records appear that fall outside the July 1 – September 30 range
 - No records from domains other than API Design appear
-- No Critical or Advisory violations appear
+- No Critical or Minor violations appear
 - No records from projects other than Project X appear
 - The total count displayed reflects the intersection of all four filters (AND logic confirmed)
 

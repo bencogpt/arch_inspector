@@ -150,7 +150,7 @@ As **Jordan (Senior Developer)**, I want compliant PRs to receive a confirming a
 
 ---
 
-### Scenario PC-2: Major Violation Produces Non-Blocking Advisory Comment
+### Scenario PC-2: Major Violation Produces Non-Blocking Comment
 
 **Story Reference:** US-PC-001, US-PC-002, US-PC-005
 
@@ -192,7 +192,7 @@ As **Jordan (Senior Developer)**, I want compliant PRs to receive a confirming a
 
 > **Given** a PR is blocked due to a `CRITICAL` violation and Alex submits an override with a written justification
 > **When** the override is recorded by the system
-> **Then** the existing blocking comment on the PR is updated to reflect the override, the update includes Alex's identity, the timestamp of the override, and the verbatim justification text. The merge block is removed. The ADR in Confluence updates to "Accepted with Violations."
+> **Then** the existing blocking comment on the PR is updated to reflect the override, the update includes Alex's identity, the timestamp of the override, and the verbatim justification text. The merge block is removed. The ADR in Confluence updates to `ACCEPTED_OVERRIDE`.
 
 **Verification:**
 - The original comment is updated (not a new comment posted)
@@ -221,7 +221,7 @@ As **Jordan (Senior Developer)**, I want compliant PRs to receive a confirming a
 
 ---
 
-### Scenario PC-6: Comment Updates When New Commits Push After Advisory Violation
+### Scenario PC-6: Comment Updates When New Commits Push After Major Violation
 
 **Story Reference:** US-PC-008
 

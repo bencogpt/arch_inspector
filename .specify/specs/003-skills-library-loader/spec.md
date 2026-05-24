@@ -219,7 +219,7 @@ As **Morgan (DevOps Engineer)**, I want load failures to be structured and machi
 
 **Verification:**
 - The published Confluence ADR page contains `Skills Library Version: 2.4.1`
-- The version field is present regardless of whether the ADR status is Accepted, Accepted with Violations, or Blocked
+- The version field is present regardless of whether the ADR status is Accepted, VIOLATION_PENDING, or Blocked
 - The version field cannot be updated by a subsequent edit (create-only policy enforced)
 - Taylor can locate the ADR by library version in a Confluence search
 

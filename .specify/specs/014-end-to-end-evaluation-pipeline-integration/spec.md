@@ -53,7 +53,7 @@ This integration is the gating milestone for production readiness. No further fe
 
 **FR-007** — The pipeline shall preserve the unique ADR identifier assigned during generation through to the published Confluence page. The identifier visible in Confluence shall be identical to the identifier recorded in the agent's internal ADR register.
 
-**FR-008** — The pipeline shall apply the correct ADR status — `Accepted`, `Accepted with Violations`, or `Blocked` — consistently across all output targets: the internal ADR register, the Confluence page, and any downstream notifications. No output target shall display a status that differs from the others for the same evaluation event.
+**FR-008** — The pipeline shall apply the correct ADR status — `Accepted`, `VIOLATION_PENDING`, or `Blocked` — consistently across all output targets: the internal ADR register, the Confluence page, and any downstream notifications. No output target shall display a status that differs from the others for the same evaluation event.
 
 **FR-009** — When a trigger event is classified as routine and does not require evaluation, the pipeline shall record this classification in the activity log and exit cleanly without invoking any downstream stages. No partial artifacts shall be created for routine events.
 
@@ -79,7 +79,7 @@ This integration is the gating milestone for production readiness. No further fe
 
 **FR-017** — The integrated pipeline shall be exercisable against a defined set of reference scenarios — covering compliant decisions, major violations, critical violations, and routine events — that produce verified, expected outputs. These scenarios shall serve as the acceptance test suite for the pipeline integration.
 
-**FR-018** — The acceptance test suite shall include at minimum: one scenario per trigger source type (SDD spec, GitLab PR, Claude Code decision), one scenario for each ADR status outcome (`Accepted`, `Accepted with Violations`, `Blocked`), and one scenario exercising 20 concurrent evaluations.
+**FR-018** — The acceptance test suite shall include at minimum: one scenario per trigger source type (SDD spec, GitLab PR, Claude Code decision), one scenario for each ADR status outcome (`Accepted`, `VIOLATION_PENDING`, `Blocked`), and one scenario exercising 20 concurrent evaluations.
 
 **FR-019** — The pipeline shall produce identical outputs when the same reference scenario is executed multiple times. Non-deterministic evaluation outcomes for identical inputs constitute a pipeline integrity failure.
 
@@ -177,11 +177,11 @@ As **Morgan (DevOps Engineer)**, I want to resume a halted evaluation from the f
 
 > **Given** a GitLab PR is submitted that introduces a synchronous service coupling pattern classified as a Major violation of the enterprise Architecture Style domain
 > **When** the pipeline classifies the PR as high-impact and completes evaluation
-> **Then** the pipeline generates an ADR with status `Accepted with Violations`; the published Confluence ADR contains a Violation Notice section with the practice name, domain, severity (`Major`), and deviation description exactly as produced by the evaluation engine; the violation register entry is created with status `Open`; and the total pipeline duration does not exceed 90 seconds.
+> **Then** the pipeline generates an ADR with status `VIOLATION_PENDING`; the published Confluence ADR contains a Violation Notice section with the practice name, domain, severity (`Major`), and deviation description exactly as produced by the evaluation engine; the violation register entry is created with status `Open`; and the total pipeline duration does not exceed 90 seconds.
 
 **Verification:**
 - Violation Notice section in Confluence contains all four required fields, none truncated or altered from evaluation engine output
-- ADR status is `Accepted with Violations` consistently in Confluence, the internal register, and any notifications sent
+- ADR status is `VIOLATION_PENDING` consistently in Confluence, the internal register, and any notifications sent
 - Violation register entry exists with status `Open` and a back-reference to the ADR identifier
 - Pipeline trace shows evaluation stage produced violation data and ADR generation stage consumed it without modification
 

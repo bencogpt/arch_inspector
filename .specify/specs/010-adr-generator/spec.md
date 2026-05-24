@@ -62,25 +62,25 @@ Additionally, the enterprise ADR template is a ratified governance artifact. Inc
 
 ### Status Assignment
 
-**FR-ADR-015** — Every ADR shall be assigned exactly one status value drawn from the defined state machine. The valid status values are: **Accepted**, **Accepted with Violations**, **Blocked**, and **Superseded**.
+**FR-ADR-015** — Every ADR shall be assigned exactly one status value drawn from the canonical state machine defined in Plan Resolution R-04. The valid status values are: **Draft**, **Accepted**, **VIOLATION_PENDING**, **Blocked**, **ACCEPTED_OVERRIDE**, and **Superseded**.
 
 **FR-ADR-016** — Status **Accepted** shall be assigned when the compliance assessment finds zero violations across all evaluated practice domains.
 
-**FR-ADR-017** — Status **Accepted with Violations** shall be assigned when the compliance assessment identifies one or more violations with severity **Major** or **Advisory** and zero violations with severity **Critical**.
+**FR-ADR-017** — Status **VIOLATION_PENDING** shall be assigned when the compliance assessment identifies one or more violations with severity **Major** or **Minor** and zero violations with severity **Critical**.
 
-**FR-ADR-018** — Status **Blocked** shall be assigned when the compliance assessment identifies one or more violations with severity **Critical**, regardless of whether additional Major or Advisory violations also exist.
+**FR-ADR-018** — Status **Blocked** shall be assigned when the compliance assessment identifies one or more violations with severity **Critical**, regardless of whether additional Major or Minor violations also exist.
 
 **FR-ADR-019** — Status **Superseded** shall be assigned only when a subsequent ADR formally replaces the current ADR through the amendment process; the system shall never assign this status at initial generation time.
 
 **FR-ADR-020** — The status assignment shall be deterministic: identical compliance assessment inputs shall always produce the same status assignment. No status shall require human input to assign at generation time.
 
-**FR-ADR-021** — When an ADR's status transitions after initial generation (e.g., from **Blocked** to **Accepted with Violations** following an architect override, or from **Accepted with Violations** to **Accepted** following remediation), the status change shall be recorded as a dated entry in a **Status History** field within the ADR, preserving all prior states.
+**FR-ADR-021** — When an ADR's status transitions after initial generation (e.g., from **Blocked** to **ACCEPTED_OVERRIDE** following an architect override, or from **VIOLATION_PENDING** to **Accepted** following remediation), the status change shall be recorded as a dated entry in a **Status History** field within the ADR, preserving all prior states.
 
 ### Violation Notice Section
 
 **FR-ADR-022** — When the compliance assessment identifies one or more violations of any severity, the ADR shall include a dedicated **Violation Notice** section positioned immediately after the **Consequences** section.
 
-**FR-ADR-023** — The **Violation Notice** section shall contain one entry per detected violation. Each entry shall include all four required fields: (a) the violated practice name as it appears in the skills library, (b) the practice domain (API Design, Architecture Style, Data Modeling, DBMS Selection, or Search Engine Selection), (c) the violation severity (Critical, Major, or Advisory), and (d) a plain-language description of the specific deviation detected in the triggering artifact.
+**FR-ADR-023** — The **Violation Notice** section shall contain one entry per detected violation. Each entry shall include all four required fields: (a) the violated practice name as it appears in the skills library, (b) the practice domain (API Design, Architecture Style, Data Modeling, DBMS Selection, or Search Engine Selection), (c) the violation severity (Critical, Major, or Minor), and (d) a plain-language description of the specific deviation detected in the triggering artifact.
 
 **FR-ADR-024** — The deviation description in each Violation Notice entry shall reference a specific element of the triggering artifact — a named field, a quoted excerpt, or a linked line reference — not a generic statement about the practice domain.
 
@@ -135,7 +135,7 @@ As **Alex (Enterprise Architect)**, I want every ADR to display the exact skills
 As **Taylor (Technical Auditor)**, I want ADRs that contain violations to present each violation in a structured, consistent format — with practice name, domain, severity, and deviation description — so that I can identify the nature and scope of non-compliance without reading unstructured narrative.
 
 **US-ADR-005** *(P1)*
-As **Alex (Enterprise Architect)**, I want the ADR status to be assigned automatically and deterministically from the compliance outcome — Accepted, Accepted with Violations, or Blocked — so that status values are trustworthy and cannot be set to a misleading value by any party without a formal recorded state transition.
+As **Alex (Enterprise Architect)**, I want the ADR status to be assigned automatically and deterministically from the compliance outcome — Accepted, VIOLATION_PENDING, or Blocked — so that status values are trustworthy and cannot be set to a misleading value by any party without a formal recorded state transition.
 
 **US-ADR-006** *(P1)*
 As **Jordan (Senior Developer)**, I want compliant decisions to receive an explicit Compliance Confirmation statement that names the evaluated practices so that my team has documented evidence of due diligence, not merely the absence of a violation notice.
@@ -189,10 +189,10 @@ As **Sam (Engineering Manager)**, I want the ADR's **Status History** to preserv
 
 > **Given** an architectural evaluation detects a single Major violation — a PR that introduces synchronous service coupling in violation of the enterprise event-driven architecture standard
 > **When** the ADR Generator processes the compliance assessment
-> **Then** the ADR Generator assigns status **Accepted with Violations**, generates a **Violation Notice** section containing one entry with all four required fields populated from the evaluation output, positions the Violation Notice immediately after the Consequences section, and releases the ADR to the Confluence Publisher without requiring human action.
+> **Then** the ADR Generator assigns status **VIOLATION_PENDING**, generates a **Violation Notice** section containing one entry with all four required fields populated from the evaluation output, positions the Violation Notice immediately after the Consequences section, and releases the ADR to the Confluence Publisher without requiring human action.
 
 **Verification:**
-- ADR status is **Accepted with Violations**
+- ADR status is **VIOLATION_PENDING**
 - Violation Notice section is present and positioned after Consequences
 - Violation entry contains: (a) practice name matching the skills library entry, (b) domain "Architecture Style," (c) severity "Major," (d) deviation description that references a specific element of the PR content
 - Compliance Confirmation section is absent
@@ -217,12 +217,12 @@ As **Sam (Engineering Manager)**, I want the ADR's **Status History** to preserv
 
 > **Given** Alex submits an override for the blocked ADR with a written justification
 > **When** the override is recorded in the system
-> **Then** the Violation Notice entry for the Critical violation is annotated with Alex's identity, the override timestamp, and the verbatim justification text; the ADR status transitions to **Accepted with Violations**; the status transition is recorded in the Status History field; and the ADR is released to the Confluence Publisher.
+> **Then** the Violation Notice entry for the Critical violation is annotated with Alex's identity, the override timestamp, and the verbatim justification text; the ADR status transitions to **ACCEPTED_OVERRIDE**; the status transition is recorded in the Status History field; and the ADR is released to the Confluence Publisher.
 
 **Verification:**
 - Violation Notice entry contains override authority, timestamp, and verbatim justification
-- ADR status is now **Accepted with Violations**
-- Status History records the transition from **Blocked** to **Accepted with Violations** with timestamp
+- ADR status is now **ACCEPTED_OVERRIDE**
+- Status History records the transition from **Blocked** to **ACCEPTED_OVERRIDE** with timestamp
 - Original Critical violation entry text is intact and unmodified
 
 ---
@@ -231,7 +231,7 @@ As **Sam (Engineering Manager)**, I want the ADR's **Status History** to preserv
 
 **Story Reference:** US-ADR-007, US-ADR-012
 
-> **Given** an ADR exists with status **Accepted with Violations** containing a Violation Notice entry for a Major API design violation
+> **Given** an ADR exists with status **VIOLATION_PENDING** containing a Violation Notice entry for a Major API design violation
 > **When** the developer revises the triggering artifact to comply with the violated practice and the agent re-evaluates the artifact with a clean compliance result
 > **Then** the ADR Generator produces an updated ADR payload in which the Violation Notice entry is annotated **[Remediated]** with the remediation timestamp and a reference to the resolving artifact; the ADR status transitions to **Accepted**; the status transition is recorded in the Status History; and no new ADR identifier is assigned.
 
@@ -240,7 +240,7 @@ As **Sam (Engineering Manager)**, I want the ADR's **Status History** to preserv
 - Original violation text is preserved and unmodified beneath the annotation
 - ADR status is **Accepted**
 - Compliance Confirmation section is now present
-- Status History records the transition from **Accepted with Violations** to **Accepted**
+- Status History records the transition from **VIOLATION_PENDING** to **Accepted**
 - ADR identifier is unchanged from the original; no duplicate ADR is created
 
 ---
@@ -281,15 +281,15 @@ As **Sam (Engineering Manager)**, I want the ADR's **Status History** to preserv
 
 **Story Reference:** US-ADR-001, US-ADR-004, FR-ADR-022, FR-ADR-023
 
-> **Given** an architectural evaluation detects three violations: one Critical (DBMS Selection), one Major (API Design), and one Advisory (Architecture Style)
+> **Given** an architectural evaluation detects three violations: one Critical (DBMS Selection), one Major (API Design), and one Minor (Architecture Style)
 > **When** the ADR Generator processes the compliance assessment
-> **Then** the ADR status is **Blocked** (Critical violation present), the Violation Notice section contains three entries — one per violation — each with all four required fields accurately populated, and the entries are ordered by severity descending (Critical first, then Major, then Advisory).
+> **Then** the ADR status is **Blocked** (Critical violation present), the Violation Notice section contains three entries — one per violation — each with all four required fields accurately populated, and the entries are ordered by severity descending (Critical first, then Major, then Minor).
 
 **Verification:**
 - ADR status is **Blocked**
 - Violation Notice section contains exactly three entries
 - Each entry contains all four required fields specific to that violation
-- Entries are ordered Critical → Major → Advisory
+- Entries are ordered Critical → Major → Minor
 - No Compliance Confirmation section is present
 
 ---
@@ -344,7 +344,7 @@ As **Sam (Engineering Manager)**, I want the ADR's **Status History** to preserv
 |---|---|---|
 | A-ADR-01 | The enterprise ADR template is a ratified, stable artifact with defined mandatory sections. This feature adopts the template; it does not define it. The mandatory sections listed (Title, Status, Context, Decision, Consequences, Alternatives Considered, Related Decisions, Skills Library Version) are assumed to be the complete and approved set. | If the template changes post-launch, all generated ADRs prior to the change will reflect the prior template version; a migration decision will be required. |
 | A-ADR-02 | The identifier scheme (`ADR-[PROJECT-CODE]-[SEQUENCE]`) is sufficient for enterprise uniqueness. Project codes are assumed to be pre-registered, stable, and unique across the enterprise instance. | If project codes are not maintained or are duplicated, identifier uniqueness cannot be guaranteed without additional scope in the identifier scheme. |
-| A-ADR-03 | Violation entries within a single ADR are ordered by severity descending (Critical → Major → Advisory). This ordering is assumed to be the preferred presentation for audit and review purposes. | If a different ordering preference exists (e.g., by domain, by detection order), the ordering logic requires reconfiguration. |
+| A-ADR-03 | Violation entries within a single ADR are ordered by severity descending (Critical → Major → Minor). This ordering is assumed to be the preferred presentation for audit and review purposes. | If a different ordering preference exists (e.g., by domain, by detection order), the ordering logic requires reconfiguration. |
 | A-ADR-04 | The **Alternatives Considered** section is populated solely from content present in the triggering artifact. The agent is not expected to research or suggest alternatives independently. | If stakeholders expect the agent to propose alternatives for decisions where none were documented, this becomes a scope expansion requiring integration with the evaluation engine's recommendation capability. |
 | A-ADR-05 | A single ADR is generated per trigger event. If a trigger event encompasses multiple distinct architectural decisions (e.g., a PR that selects both a DBMS and a search engine), all decisions are captured within one ADR with multiple compliance assessment sections, not split into multiple ADRs. | If per-decision granularity is required, the identifier scheme and publication model require revision. |
 | A-ADR-06 | "Related Decisions" auto-linking is scoped to ADRs within the same project and sharing at least one practice domain. Cross-project related decision linking is a future capability. | Teams with cross-project architectural dependencies will need to add cross-project links manually in the initial version. |
